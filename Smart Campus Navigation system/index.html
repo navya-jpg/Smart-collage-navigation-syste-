@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Campus Navigator – Shortest Path Finder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>🧭 Smart Campus Navigator</h1>
+  <nav><a href="#planner">Route planner</a><a href="#pathways">Pathways</a><a href="#time">Walking time</a><a href="#algorithm">Algorithm</a><a href="#about">About</a></nav>
+</header>
+<main>
+  <section id="planner" class="grid">
+    <div class="card">
+      <h2>Campus map</h2>
+      <svg id="map" viewBox="0 0 720 440" role="img" aria-label="Campus graph map"></svg>
+      <p class="legend"><span class="k start"></span>Start <span class="k end"></span>Destination <span class="k route"></span>Shortest route <span class="k closed"></span>Closed path</p>
+    </div>
+    <div class="card">
+      <h2>Plan a route</h2>
+      <label>Starting location <select id="from"></select></label>
+      <label>Destination <select id="to"></select></label>
+      <button id="go" type="button">Find shortest route</button>
+      <p id="msg" role="status"></p>
+      <dl class="results">
+        <dt>Shortest distance</dt><dd id="dist">–</dd>
+        <dt>Walking time</dt><dd id="time">–</dd>
+        <dt>Route</dt><dd id="route">–</dd>
+      </dl>
+      <h3>Alternative routes</h3>
+      <ol id="alts"></ol>
+    </div>
+  </section>
+
+  <section id="pathways" class="card">
+    <h2>Pathway closures</h2>
+    <p>Untick a pathway to close it. The route is recalculated automatically.</p>
+    <div id="closures" class="checks"></div>
+  </section>
+
+  <section id="time" class="card">
+    <h2>Smart walking-time estimate</h2>
+    <p class="note">This is a transparent calculation-based simulation, <strong>not machine learning</strong>: effective speed = walking speed × congestion factor × condition factor. Nothing is trained or predicted.</p>
+    <div class="row">
+      <label>Walking speed (m/s) <input id="speed" type="number" min="0.3" max="3" step="0.1" value="1.4"></label>
+      <label>Congestion <select id="cong"><option>Low</option><option>Medium</option><option>High</option></select></label>
+      <label>Pathway condition <select id="cond"><option>Good</option><option>Average</option><option>Poor</option></select></label>
+    </div>
+    <p id="smart"></p>
+    <div class="scroll"><table id="matrix"></table></div>
+  </section>
+
+  <section id="algorithm" class="card">
+    <h2>Algorithm demonstration</h2>
+    <ol>
+      <li>Set the start distance to 0 and every other location to ∞.</li>
+      <li>Visit the unvisited location with the smallest distance.</li>
+      <li>For each open pathway from it, keep the shorter of the old distance and (its distance + pathway length).</li>
+      <li>Repeat until the destination is visited, then follow the "came from" links back to the start.</li>
+    </ol>
+    <p id="algoInfo"></p>
+    <div class="scroll"><table id="steps"></table></div>
+    <h3>Sample route check</h3>
+    <ul id="verify"></ul>
+  </section>
+
+  <section id="about" class="card">
+    <h2>About this project</h2>
+    <p>The campus is a weighted graph: buildings are nodes, pathways are edges weighted by length in metres. Dijkstra's algorithm finds the minimum-distance route. To add buildings or pathways, edit the <code>nodes</code> and <code>edges</code> arrays at the top of <code>script.js</code>. Built with HTML, CSS and vanilla JavaScript; no server or API needed.</p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
